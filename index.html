@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy Trip Adventure – Adventure Made Easy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1e3d2f;
+    --forest-mid: #2d5a40;
+    --sage: #6b9e78;
+    --cream: #f5efe6;
+    --warm: #e8ddd0;
+    --gold: #c9a84c;
+    --dark: #111a14;
+    --text: #2c2c2c;
+    --white: #ffffff;
+    --shadow: 0 8px 40px rgba(30,61,47,0.18);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--cream); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(30,61,47,0.97); backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .nav-logo-text { color: var(--white); font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1.1; }
+  .nav-logo-text span { display: block; font-family: 'Outfit', sans-serif; font-size: 0.65rem; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--dark); padding: 9px 22px; border-radius: 50px; font-size: 0.85rem; font-weight: 600; text-decoration: none; letter-spacing: 0.5px; transition: transform 0.2s, box-shadow 0.2s; }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(201,168,76,0.5); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(165deg, var(--dark) 0%, var(--forest) 40%, var(--forest-mid) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; padding-top: 70px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(107,158,120,0.12) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%);
+  }
+  .hero-trees {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 260px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'%3E%3Cpolygon points='0,260 120,80 240,260' fill='%231e3d2f' opacity='0.6'/%3E%3Cpolygon points='80,260 200,40 320,260' fill='%232d5a40' opacity='0.5'/%3E%3Cpolygon points='180,260 300,90 420,260' fill='%231e3d2f' opacity='0.7'/%3E%3Cpolygon points='350,260 470,50 590,260' fill='%232d5a40' opacity='0.6'/%3E%3Cpolygon points='450,260 560,110 670,260' fill='%231e3d2f' opacity='0.5'/%3E%3Cpolygon points='620,260 740,30 860,260' fill='%232d5a40' opacity='0.7'/%3E%3Cpolygon points='750,260 860,85 970,260' fill='%231e3d2f' opacity='0.6'/%3E%3Cpolygon points='880,260 1000,55 1120,260' fill='%232d5a40' opacity='0.5'/%3E%3Cpolygon points='1020,260 1130,95 1240,260' fill='%231e3d2f' opacity='0.7'/%3E%3Cpolygon points='1180,260 1300,45 1420,260' fill='%232d5a40' opacity='0.6'/%3E%3Cpolygon points='1280,260 1380,100 1480,260' fill='%231e3d2f' opacity='0.5'/%3E%3C/svg%3E") bottom/cover no-repeat;
+    opacity: 0.8;
+  }
+  .hero-content { text-align: center; z-index: 1; max-width: 780px; padding: 0 24px; animation: heroFade 1.2s ease forwards; }
+  @keyframes heroFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge { display: inline-block; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4); color: var(--gold); padding: 6px 18px; border-radius: 50px; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 24px; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5rem); color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+  .hero-title em { color: var(--gold); font-style: normal; display: block; }
+  .hero-sub { color: rgba(255,255,255,0.7); font-size: 1.1rem; font-weight: 300; margin-bottom: 40px; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--dark); padding: 14px 34px; border-radius: 50px; font-weight: 700; font-size: 0.95rem; text-decoration: none; letter-spacing: 0.5px; transition: all 0.25s; display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.5); }
+  .btn-outline { border: 2px solid rgba(255,255,255,0.4); color: var(--white); padding: 14px 34px; border-radius: 50px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: all 0.25s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+  .hero-stats { display: flex; gap: 48px; justify-content: center; margin-top: 60px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); }
+  .hero-stat span { font-size: 0.8rem; color: rgba(255,255,255,0.55); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SECTION COMMON */
+  section { padding: 90px 5%; }
+  .section-label { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: 10px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--forest); margin-bottom: 16px; }
+  .section-sub { color: #666; font-weight: 300; line-height: 1.8; max-width: 600px; }
+
+  /* TOURS SECTION */
+  #tours { background: var(--cream); }
+  .tours-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 50px; flex-wrap: gap; gap: 20px; }
+  .tours-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+  .tour-card {
+    background: var(--white); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(30,61,47,0.08);
+    transition: transform 0.3s, box-shadow 0.3s; cursor: pointer;
+    border: 1px solid rgba(30,61,47,0.06);
+  }
+  .tour-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .tour-card-img { position: relative; height: 200px; overflow: hidden; }
+  .tour-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .tour-card:hover .tour-card-img img { transform: scale(1.05); }
+  .tour-card-badge { position: absolute; top: 14px; left: 14px; background: var(--gold); color: var(--dark); font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase; }
+  .tour-card-body { padding: 22px 24px; }
+  .tour-card-days { font-size: 0.78rem; color: var(--sage); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .tour-card-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--forest); margin-bottom: 10px; }
+  .tour-card-desc { font-size: 0.88rem; color: #777; line-height: 1.7; margin-bottom: 18px; }
+  .tour-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--warm); }
+  .tour-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--forest); }
+  .tour-price span { font-family: 'Outfit', sans-serif; font-size: 0.75rem; color: #999; font-weight: 400; }
+  .btn-book { background: var(--forest); color: var(--white); border: none; padding: 10px 22px; border-radius: 50px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.25s; letter-spacing: 0.5px; }
+  .btn-book:hover { background: var(--sage); transform: scale(1.03); }
+  .no-tours { text-align: center; padding: 80px 20px; color: #999; font-size: 1rem; grid-column: 1/-1; }
+  .no-tours .icon { font-size: 3rem; margin-bottom: 12px; }
+
+  /* GALLERY */
+  #gallery { background: var(--forest); }
+  #gallery .section-label { color: var(--gold); }
+  #gallery .section-title { color: var(--white); }
+  #gallery .section-sub { color: rgba(255,255,255,0.6); }
+  .gallery-tabs { display: flex; gap: 12px; margin: 32px 0; flex-wrap: wrap; }
+  .tab-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); padding: 8px 22px; border-radius: 50px; font-size: 0.85rem; cursor: pointer; transition: all 0.25s; font-family: 'Outfit', sans-serif; }
+  .tab-btn.active, .tab-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); font-weight: 600; }
+  .gallery-grid { columns: 3; gap: 16px; }
+  @media (max-width: 768px) { .gallery-grid { columns: 2; } }
+  @media (max-width: 480px) { .gallery-grid { columns: 1; } }
+  .gallery-item { break-inside: avoid; margin-bottom: 16px; border-radius: 14px; overflow: hidden; cursor: pointer; position: relative; }
+  .gallery-item img { width: 100%; display: block; transition: transform 0.4s; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(30,61,47,0.8) 0%, transparent 60%); opacity: 0; transition: opacity 0.3s; display: flex; align-items: flex-end; padding: 18px; }
+  .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+  .gallery-item-overlay span { color: var(--white); font-size: 0.9rem; font-weight: 600; }
+
+  /* BOOKING / AUTH */
+  #booking { background: var(--warm); }
+  .booking-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  @media (max-width: 900px) { .booking-wrap { grid-template-columns: 1fr; } }
+  .booking-info h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--forest); margin-bottom: 20px; }
+  .booking-info p { color: #666; line-height: 1.8; margin-bottom: 28px; }
+  .contact-card { background: var(--forest); color: var(--white); border-radius: 16px; padding: 28px; }
+  .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 16px; color: var(--gold); }
+  .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.92rem; }
+  .contact-item .ic { font-size: 1.1rem; }
+  .wa-btn { display: inline-flex; align-items: center; gap: 10px; background: #25D366; color: var(--white); padding: 12px 26px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 0.92rem; margin-top: 10px; transition: all 0.25s; }
+  .wa-btn:hover { background: #1da850; transform: translateY(-2px); }
+
+  /* AUTH FORM */
+  .auth-box { background: var(--white); border-radius: 20px; padding: 40px; box-shadow: var(--shadow); }
+  .auth-tabs { display: flex; gap: 0; margin-bottom: 30px; border-bottom: 2px solid var(--warm); }
+  .auth-tab { flex: 1; text-align: center; padding: 12px; font-weight: 600; font-size: 0.9rem; cursor: pointer; color: #999; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.25s; }
+  .auth-tab.active { color: var(--forest); border-bottom-color: var(--forest); }
+  .auth-form { display: none; }
+  .auth-form.active { display: block; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 7px; letter-spacing: 0.3px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px 16px; border: 1.5px solid #e0d9d0; border-radius: 10px;
+    font-family: 'Outfit', sans-serif; font-size: 0.92rem; background: var(--cream);
+    transition: border-color 0.2s; outline: none; color: var(--text);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--sage); background: var(--white); }
+  .form-submit { width: 100%; background: var(--forest); color: var(--white); border: none; padding: 14px; border-radius: 10px; font-size: 0.95rem; font-weight: 700; cursor: pointer; letter-spacing: 0.5px; transition: all 0.25s; font-family: 'Outfit', sans-serif; }
+  .form-submit:hover { background: var(--forest-mid); }
+  .form-msg { margin-top: 14px; padding: 10px 16px; border-radius: 8px; font-size: 0.85rem; display: none; }
+  .form-msg.success { background: #e8f5e9; color: #2e7d32; display: block; }
+  .form-msg.error { background: #fdecea; color: #c62828; display: block; }
+
+  /* ADMIN PANEL */
+  #admin { background: var(--dark); display: none; }
+  #admin.visible { display: block; }
+  .admin-wrap { max-width: 900px; margin: 0 auto; }
+  .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .admin-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); }
+  .admin-title span { display: block; font-family: 'Outfit', sans-serif; font-size: 0.85rem; color: var(--sage); font-weight: 400; letter-spacing: 1px; }
+  .btn-logout { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: var(--white); padding: 8px 20px; border-radius: 50px; cursor: pointer; font-family: 'Outfit', sans-serif; font-size: 0.85rem; transition: all 0.25s; }
+  .btn-logout:hover { background: rgba(255,255,255,0.15); }
+  .admin-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px; margin-bottom: 28px; }
+  .admin-card h3 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 24px; font-size: 1.3rem; }
+  .admin-tour-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .admin-tour-item { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+  .admin-tour-item-info strong { color: var(--white); display: block; margin-bottom: 4px; }
+  .admin-tour-item-info span { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+  .btn-delete { background: rgba(220,53,69,0.15); border: 1px solid rgba(220,53,69,0.4); color: #ff6b6b; padding: 6px 16px; border-radius: 50px; cursor: pointer; font-size: 0.8rem; font-family: 'Outfit', sans-serif; transition: all 0.25s; }
+  .btn-delete:hover { background: rgba(220,53,69,0.3); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+  /* TOUR MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(17,26,20,0.92); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 24px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; animation: modalIn 0.3s ease; }
+  @keyframes modalIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .modal-img { height: 280px; overflow: hidden; border-radius: 24px 24px 0 0; }
+  .modal-img img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-body { padding: 36px; }
+  .modal-tag { display: inline-block; background: var(--gold); color: var(--dark); font-size: 0.72rem; font-weight: 700; padding: 4px 14px; border-radius: 50px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 14px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--forest); margin-bottom: 14px; }
+  .modal-meta { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 20px; }
+  .modal-meta-item { display: flex; align-items: center; gap: 6px; font-size: 0.88rem; color: #666; }
+  .modal-desc { color: #555; line-height: 1.8; font-size: 0.95rem; margin-bottom: 24px; }
+  .modal-highlights { background: var(--cream); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+  .modal-highlights h4 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 14px; }
+  .modal-highlights ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .modal-highlights li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: #555; }
+  .modal-highlights li::before { content: '✓'; color: var(--sage); font-weight: 700; }
+  .modal-departures { margin-bottom: 24px; }
+  .modal-departures h4 { font-family: 'Playfair Display', serif; color: var(--forest); margin-bottom: 14px; }
+  .departure-chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .departure-chip { background: var(--cream); border: 1.5px solid var(--warm); padding: 8px 16px; border-radius: 50px; font-size: 0.82rem; font-weight: 600; color: var(--text); }
+  .modal-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1px solid var(--warm); }
+  .modal-price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--forest); }
+  .modal-price small { font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: #999; font-weight: 400; }
+  .modal-close { position: absolute; top: 16px; right: 16px; background: var(--white); border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.1rem; box-shadow: 0 2px 12px rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; }
+  .modal-wrap { position: relative; }
+
+  /* FOOTER */
+  footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 50px 5% 30px; }
+  .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 50px; margin-bottom: 40px; }
+  @media (max-width: 700px) { .footer-inner { grid-template-columns: 1fr; gap: 30px; } }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.8; margin-top: 14px; }
+  .footer-col h4 { color: var(--white); font-weight: 600; margin-bottom: 16px; font-size: 0.95rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col li { font-size: 0.87rem; }
+  .footer-col a { color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 0.82rem; }
+
+  /* LIGHTBOX */
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.96); z-index: 3000; display: none; align-items: center; justify-content: center; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; border-radius: 12px; box-shadow: 0 0 60px rgba(0,0,0,0.8); }
+  .lightbox-close { position: absolute; top: 20px; right: 24px; color: var(--white); font-size: 2rem; cursor: pointer; background: none; border: none; line-height: 1; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 30px; right: 30px; background: var(--forest); color: var(--white); padding: 14px 24px; border-radius: 12px; font-size: 0.9rem; box-shadow: 0 8px 30px rgba(0,0,0,0.3); transform: translateY(80px); opacity: 0; transition: all 0.35s; z-index: 5000; border-left: 4px solid var(--gold); }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    nav { padding: 0 24px; }
+    .tours-header { flex-direction: column; align-items: flex-start; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🏔️</div>
+    <div class="nav-logo-text">Easy Trip Adventure<span>Adventure Made Easy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#tours">Tours</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#admin" id="adminNavLink" style="display:none">Admin</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book a Tour</a>
+  <div class="hamburger" onclick="document.querySelector('.nav-links').style.display='flex'">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Pakistan's Finest Adventure Tours</div>
+    <h1 class="hero-title">Discover the<em>Untouched Pakistan</em></h1>
+    <p class="hero-sub">From the emerald valleys of Swat to the golden peaks of Hunza — let us take you on journeys that will stay with you forever.</p>
+    <div class="hero-btns">
+      <a href="#tours" class="btn-primary">Explore All Tours</a>
+      <a href="#gallery" class="btn-outline">View Gallery</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>500+</strong><span>Happy Travelers</span></div>
+      <div class="hero-stat"><strong>25+</strong><span>Destinations</span></div>
+      <div class="hero-stat"><strong>10+</strong><span>Tour Packages</span></div>
+    </div>
+  </div>
+  <div class="hero-trees"></div>
+</section>
+
+<!-- TOURS -->
+<section id="tours">
+  <div class="tours-header">
+    <div>
+      <p class="section-label">Our Packages</p>
+      <h2 class="section-title">Handcrafted Tour Experiences</h2>
+      <p class="section-sub">Every tour is curated for comfort, adventure, and memories that last a lifetime.</p>
+    </div>
+  </div>
+  <div class="tours-grid" id="toursGrid">
+    <div class="no-tours"><div class="icon">🏕️</div><p>Tours are being loaded…</p></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <p class="section-label">Breathtaking Views</p>
+  <h2 class="section-title">Journey Through Our Gallery</h2>
+  <p class="section-sub">Real photos from real adventures — the landscapes that await you.</p>
+  <div class="gallery-tabs">
+    <button class="tab-btn active" onclick="filterGallery('all', this)">All</button>
+    <button class="tab-btn" onclick="filterGallery('Naran Kaghan', this)">Naran Kaghan</button>
+    <button class="tab-btn" onclick="filterGallery('Swat', this)">Swat Kalam</button>
+    <button class="tab-btn" onclick="filterGallery('Hunza', this)">Hunza</button>
+    <button class="tab-btn" onclick="filterGallery('Skardu', this)">Skardu</button>
+    <button class="tab-btn" onclick="filterGallery('Murree', this)">Murree</button>
+    <button class="tab-btn" onclick="filterGallery('Kashmir', this)">Kashmir</button>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- BOOKING & AUTH -->
+<section id="booking">
+  <div class="booking-wrap">
+    <div class="booking-info">
+      <p class="section-label">Book Your Adventure</p>
+      <h2>Ready to Explore?</h2>
+      <p>Create a free account to book your tour, get personalized itineraries, and stay updated on departure schedules. Or reach out to us directly on WhatsApp!</p>
+      <div class="contact-card">
+        <h3>📞 Direct Contact</h3>
+        <div class="contact-item"><span class="ic">📧</span><span>easytripadventure.1210@gmail.com</span></div>
+        <div class="contact-item"><span class="ic">📍</span><span>Pakistan – Nationwide Tours</span></div>
+        <div class="contact-item"><span class="ic">🕐</span><span>Open 24 Hours · 7 Days a Week</span></div>
+        <a href="https://wa.me/923104067836" target="_blank" class="wa-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us Now
+        </a>
+      </div>
+    </div>
+    <div class="auth-box">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchTab('login')">Sign In</div>
+        <div class="auth-tab" onclick="switchTab('register')">Create Account</div>
+      </div>
+      <!-- Login Form -->
+      <div class="auth-form active" id="loginForm">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••">
+        </div>
+        <button class="form-submit" onclick="loginUser()">Sign In to Account</button>
+        <div class="form-msg" id="loginMsg"></div>
+      </div>
+      <!-- Register Form -->
+      <div class="auth-form" id="registerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="regFirst" placeholder="Ahmed">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="regLast" placeholder="Khan">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="regEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="regPhone" placeholder="03XX-XXXXXXX">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="regPass" placeholder="Choose a strong password">
+        </div>
+        <button class="form-submit" onclick="registerUser()">Create Free Account</button>
+        <div class="form-msg" id="registerMsg"></div>
+      </div>
+      <!-- Logged-in view -->
+      <div class="auth-form" id="loggedInForm">
+        <p style="color:#666;margin-bottom:20px;font-size:0.92rem;">You're signed in as <strong id="loggedName"></strong>. Select a tour above and click <em>Book Now</em> to continue.</p>
+        <div class="form-group">
+          <label>Selected Tour</label>
+          <input type="text" id="bookTourName" readonly placeholder="Click 'Book Now' on any tour">
+        </div>
+        <div class="form-group">
+          <label>Preferred Departure Date</label>
+          <input type="date" id="bookDate">
+        </div>
+        <div class="form-group">
+          <label>Number of Persons</label>
+          <input type="number" id="bookPersons" min="1" max="20" placeholder="2">
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="bookNotes" rows="3" placeholder="Dietary needs, special arrangements…"></textarea>
+        </div>
+        <button class="form-submit" onclick="submitBooking()">📲 Send Booking via WhatsApp</button>
+        <button class="form-submit" onclick="logoutUser()" style="margin-top:10px;background:transparent;color:#999;border:1.5px solid #ddd;">Sign Out</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="admin">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <div class="admin-title">Admin Panel<span>Easy Trip Adventure — Dashboard</span></div>
+      <button class="btn-logout" onclick="adminLogout()">Sign Out</button>
+    </div>
+    <!-- Add Tour -->
+    <div class="admin-card">
+      <h3>➕ Add New Tour</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label style="color:#ccc">Tour Name</label>
+          <input type="text" id="aTourName" placeholder="e.g. Naran Kaghan Valley" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+        </div>
+        <div class="form-group">
+          <label style="color:#ccc">Duration (days)</label>
+          <input type="text" id="aTourDays" placeholder="e.g. 3 Days" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label style="color:#ccc">Price (PKR)</label>
+          <input type="number" id="aTourPrice" placeholder="e.g. 12500" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+        </div>
+        <div class="form-group">
+          <label style="color:#ccc">Tour Type</label>
+          <select id="aTourType" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+            <option>Family Tour</option>
+            <option>Group Tour</option>
+            <option>Couple Tour</option>
+            <option>Honeymoon Tour</option>
+            <option>Customised Tour</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="color:#ccc">Description</label>
+        <textarea id="aTourDesc" rows="3" placeholder="Describe this tour package…" style="background:#1a2e1f;border-color:#2d5a40;color:#fff;resize:vertical"></textarea>
+      </div>
+      <div class="form-group">
+        <label style="color:#ccc">Departure Dates (comma-separated)</label>
+        <input type="text" id="aTourDepartures" placeholder="e.g. 15 June, 30 June, 10 July" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+      </div>
+      <div class="form-group">
+        <label style="color:#ccc">Highlights (comma-separated)</label>
+        <input type="text" id="aTourHighlights" placeholder="e.g. Hotel stay, Transport, Guide included" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+      </div>
+      <div class="form-group">
+        <label style="color:#ccc">Destination Tag (for gallery filter)</label>
+        <select id="aTourTag" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+          <option>Naran Kaghan</option>
+          <option>Swat</option>
+          <option>Hunza</option>
+          <option>Skardu</option>
+          <option>Murree</option>
+          <option>Kashmir</option>
+          <option>Kumrat</option>
+          <option>Shogran</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label style="color:#ccc">Cover Image URL</label>
+        <input type="url" id="aTourImg" placeholder="https://... (paste any image URL)" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+      </div>
+      <button class="form-submit" onclick="addTour()" style="background:var(--gold);color:var(--dark)">Save Tour Package</button>
+      <div class="form-msg" id="adminTourMsg"></div>
+    </div>
+    <!-- Manage Tours -->
+    <div class="admin-card">
+      <h3>📋 Manage Tours</h3>
+      <div class="admin-tour-list" id="adminTourList"></div>
+    </div>
+    <!-- Add Gallery Image -->
+    <div class="admin-card">
+      <h3>🖼️ Add Gallery Image</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label style="color:#ccc">Image URL</label>
+          <input type="url" id="aGalImg" placeholder="https://..." style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+        </div>
+        <div class="form-group">
+          <label style="color:#ccc">Location Tag</label>
+          <select id="aGalTag" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+            <option>Naran Kaghan</option>
+            <option>Swat</option>
+            <option>Hunza</option>
+            <option>Skardu</option>
+            <option>Murree</option>
+            <option>Kashmir</option>
+            <option>Kumrat</option>
+            <option>Shogran</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="color:#ccc">Caption</label>
+        <input type="text" id="aGalCaption" placeholder="e.g. Lake Saiful Muluk at Dawn" style="background:#1a2e1f;border-color:#2d5a40;color:#fff">
+      </div>
+      <button class="form-submit" onclick="addGalleryImage()" style="background:var(--gold);color:var(--dark)">Add to Gallery</button>
+      <div class="form-msg" id="adminGalMsg"></div>
+    </div>
+    <!-- Bookings -->
+    <div class="admin-card">
+      <h3>📩 Received Bookings</h3>
+      <div class="admin-tour-list" id="adminBookingList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff">Easy Trip Adventure</div>
+      <p>We make adventure accessible to every Pakistani. From the valleys of Kaghan to the peaks of Hunza — your journey begins with us.</p>
+      <p style="margin-top:12px">📧 easytripadventure.1210@gmail.com</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#tours">All Tours</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#booking" onclick="switchTab('register')">Create Account</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Popular Tours</h4>
+      <ul>
+        <li><a href="#">Naran Kaghan – 3 Days</a></li>
+        <li><a href="#">Hunza + China Border – 5 Days</a></li>
+        <li><a href="#">Skardu + Deosai – 7 Days</a></li>
+        <li><a href="#">Swat Kalam – 3 Days</a></li>
+        <li><a href="#">Shogran Siri Paye – 2 Days</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Easy Trip Adventure. All rights reserved.</span>
+    <span style="color:var(--gold)">Adventure Made Easy 🏔️</span>
+  </div>
+</footer>
+
+<!-- TOUR MODAL -->
+<div class="modal-overlay" id="tourModal" onclick="closeModal(event)">
+  <div class="modal-wrap">
+    <button class="modal-close" onclick="closeTourModal()">✕</button>
+    <div class="modal" id="modalContent"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">✕</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============ DATA STORE (localStorage) ============
+const DB = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+
+const getUsers = () => DB.get('eta_users') || [];
+const saveUsers = u => DB.set('eta_users', u);
+const getTours = () => DB.get('eta_tours') || getDefaultTours();
+const saveTours = t => DB.set('eta_tours', t);
+const getGallery = () => DB.get('eta_gallery') || getDefaultGallery();
+const saveGallery = g => DB.set('eta_gallery', g);
+const getBookings = () => DB.get('eta_bookings') || [];
+const saveBookings = b => DB.set('eta_bookings', b);
+
+let currentUser = DB.get('eta_session') || null;
+let selectedTourForBooking = null;
+
+// ============ DEFAULT CONTENT ============
+function getDefaultTours() {
+  return [
+    { id: 1, name: "Shogran & Siri Paye", days: "2 Days", price: 8500, type: "Group Tour", tag: "Shogran", desc: "Experience the magic of Shogran's lush meadows and the breathtaking Siri Paye plateau at 3,600m. Perfect weekend getaway from Islamabad.", highlights: ["Hotel stay included","AC transport","Experienced guide","All meals"], departures: ["Every Friday","Every Saturday"], img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&auto=format&fit=crop" },
+    { id: 2, name: "Swat Kalam Valley", days: "3 Days", price: 12000, type: "Family Tour", tag: "Swat", desc: "Explore the Switzerland of Pakistan — from Mingora bazaars to Kalam's crystal rivers and the Mahodand Lake trek.", highlights: ["2 nights hotel","Transport","Ushu Forest visit","Mahodand Lake"], departures: ["1 June","15 June","1 July","15 July"], img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&auto=format&fit=crop" },
+    { id: 3, name: "Kashmir Arangkel", days: "3 Days", price: 14000, type: "Couple Tour", tag: "Kashmir", desc: "Discover the hidden gem of Azad Kashmir. Trek through dense forests to the fairy-tale village of Arangkel, accessible only by foot.", highlights: ["Trekking guide","Camp stay","River crossing","Sunset views"], departures: ["10 June","25 June","10 July"], img: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=600&auto=format&fit=crop" },
+    { id: 4, name: "Naran Kaghan Valley", days: "3 Days", price: 13500, type: "Family Tour", tag: "Naran Kaghan", desc: "Journey to the legendary Lake Saiful Muluk, Babusar Top, and the cascading Kunhar River. A must-do for every Pakistani traveler.", highlights: ["2 nights hotel","Lake Saiful Muluk","Babusar Top","All transport"], departures: ["5 June","20 June","5 July","20 July"], img: "https://images.unsplash.com/photo-1472396961693-142e6e269027?w=600&auto=format&fit=crop" },
+    { id: 5, name: "Kumrat Valley", days: "4 Days", price: 16000, type: "Group Tour", tag: "Kumrat", desc: "Venture into Pakistan's best-kept secret. Kumrat's dense forests, wild rivers, and camping spots offer an unmatched adventure experience.", highlights: ["3 nights camping","Jeep safari","River crossing","Forest treks"], departures: ["8 June","22 June","8 July"], img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=600&auto=format&fit=crop" },
+    { id: 6, name: "Hunza Plus China Border", days: "5 Days", price: 22000, type: "Group Tour", tag: "Hunza", desc: "The crown jewel of Pakistan. Visit Altit Fort, Attabad Lake, Khunjerab Pass at 4,693m, and witness the most dramatic landscapes on Earth.", highlights: ["4 nights hotel","Khunjerab Pass","Attabad Lake","Altit & Baltit Forts"], departures: ["1 June","15 June","1 July","15 July","1 August"], img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop" },
+    { id: 7, name: "Skardu & Basho Valley", days: "6 Days", price: 28000, type: "Customised Tour", tag: "Skardu", desc: "Pakistan's adventure capital. Explore Shangrila Resort, Katpana Desert, and the lush Basho Valley in a comprehensive 6-day package.", highlights: ["5 nights hotel","Shangrila Resort","Katpana Cold Desert","Satpara Lake"], departures: ["5 June","20 June","5 July","20 July"], img: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=600&auto=format&fit=crop" },
+    { id: 8, name: "Skardu & Deosai National Park", days: "7 Days", price: 32000, type: "Group Tour", tag: "Skardu", desc: "The Roof of the World. Camp in Deosai Plains at 4,114m, spot Himalayan brown bears, and witness landscapes unlike anywhere else on Earth.", highlights: ["6 nights stay","Deosai Plains","Brown bear spotting","K2 viewpoint"], departures: ["10 June","25 June","10 July"], img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&auto=format&fit=crop" },
+    { id: 9, name: "Skardu + Hunza Valley", days: "8 Days", price: 38000, type: "Honeymoon Tour", tag: "Skardu", desc: "The ultimate Pakistan grand tour. Combine Skardu's mystical beauty with Hunza's legendary hospitality in one unforgettable 8-day odyssey.", highlights: ["7 nights hotel","Both Hunza & Skardu","Luxury transport","All breakfasts"], departures: ["1 June","15 June","1 July"], img: "https://images.unsplash.com/photo-1502472584811-0a2f2feb8968?w=600&auto=format&fit=crop" },
+  ];
+}
+
+function getDefaultGallery() {
+  return [
+    { id: 1, img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&auto=format&fit=crop", tag: "Naran Kaghan", caption: "Lake Saiful Muluk" },
+    { id: 2, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&auto=format&fit=crop", tag: "Hunza", caption: "Karakoram Highway" },
+    { id: 3, img: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&auto=format&fit=crop", tag: "Skardu", caption: "Deosai Plains" },
+    { id: 4, img: "https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&auto=format&fit=crop", tag: "Kashmir", caption: "Arangkel Village" },
+    { id: 5, img: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=500&auto=format&fit=crop", tag: "Swat", caption: "Swat Valley Kalam" },
+    { id: 6, img: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?w=500&auto=format&fit=crop", tag: "Skardu", caption: "Shangrila Resort" },
+    { id: 7, img: "https://images.unsplash.com/photo-1472396961693-142e6e269027?w=500&auto=format&fit=crop", tag: "Naran Kaghan", caption: "Babusar Top" },
+    { id: 8, img: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=500&auto=format&fit=crop", tag: "Swat", caption: "Mahodand Lake" },
+    { id: 9, img: "https://images.unsplash.com/photo-1502472584811-0a2f2feb8968?w=500&auto=format&fit=crop", tag: "Hunza", caption: "Attabad Lake" },
+    { id: 10, img: "https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=500&auto=format&fit=crop", tag: "Murree", caption: "Murree Hills" },
+    { id: 11, img: "https://images.unsplash.com/photo-1504700610630-ac6aba3536d3?w=500&auto=format&fit=crop", tag: "Kashmir", caption: "Kashmir Meadows" },
+    { id: 12, img: "https://images.unsplash.com/photo-1531804055935-76f44d7c3621?w=500&auto=format&fit=crop", tag: "Hunza", caption: "Rakaposhi View" },
+  ];
+}
+
+// ============ RENDER TOURS ============
+function renderTours() {
+  const tours = getTours();
+  const grid = document.getElementById('toursGrid');
+  if (!tours.length) { grid.innerHTML = '<div class="no-tours"><div class="icon">🏕️</div><p>No tours added yet.</p></div>'; return; }
+  grid.innerHTML = tours.map(t => `
+    <div class="tour-card" onclick="openTourModal(${t.id})">
+      <div class="tour-card-img">
+        <img src="${t.img || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop'}" alt="${t.name}" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&auto=format&fit=crop'">
+        <div class="tour-card-badge">${t.type}</div>
+      </div>
+      <div class="tour-card-body">
+        <div class="tour-card-days">⏱ ${t.days}</div>
+        <div class="tour-card-title">${t.name}</div>
+        <div class="tour-card-desc">${t.desc ? t.desc.substring(0, 100) + '…' : ''}</div>
+        <div class="tour-card-footer">
+          <div class="tour-price">PKR ${Number(t.price).toLocaleString()}<span>/person</span></div>
+          <button class="btn-book" onclick="event.stopPropagation();bookTour(${t.id})">Book Now</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ============ TOUR MODAL ============
+function openTourModal(id) {
+  const tours = getTours();
+  const t = tours.find(x => x.id == id);
+  if (!t) return;
+  const highlights = t.highlights ? (Array.isArray(t.highlights) ? t.highlights : t.highlights.split(',').map(h => h.trim())) : [];
+  const departures = t.departures ? (Array.isArray(t.departures) ? t.departures : t.departures.split(',').map(d => d.trim())) : [];
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-img"><img src="${t.img || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&auto=format&fit=crop'}" alt="${t.name}" onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&auto=format&fit=crop'"></div>
+    <div class="modal-body">
+      <div class="modal-tag">${t.type}</div>
+      <div class="modal-title">${t.name}</div>
+      <div class="modal-meta">
+        <div class="modal-meta-item">⏱ ${t.days}</div>
+        <div class="modal-meta-item">📍 ${t.tag || 'Pakistan'}</div>
+        <div class="modal-meta-item">👥 Group sizes available</div>
+      </div>
+      <p class="modal-desc">${t.desc || ''}</p>
+      ${highlights.length ? `<div class="modal-highlights"><h4>What's Included</h4><ul>${highlights.map(h => `<li>${h}</li>`).join('')}</ul></div>` : ''}
+      ${departures.length ? `<div class="modal-departures"><h4>Upcoming Departures</h4><div class="departure-chips">${departures.map(d => `<div class="departure-chip">📅 ${d}</div>`).join('')}</div></div>` : ''}
+      <div class="modal-footer">
+        <div class="modal-price">PKR ${Number(t.price).toLocaleString()}<small>/person</small></div>
+        <button class="btn-book" onclick="bookTour(${t.id});closeTourModal()" style="padding:12px 28px;font-size:0.9rem">Book This Tour</button>
+      </div>
+    </div>`;
+  document.getElementById('tourModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) { if (e.target === document.getElementById('tourModal')) closeTourModal(); }
+function closeTourModal() { document.getElementById('tourModal').classList.remove('open'); document.body.style.overflow = ''; }
+
+// ============ GALLERY ============
+function renderGallery(filter = 'all') {
+  const gallery = getGallery();
+  const items = filter === 'all' ? gallery : gallery.filter(g => g.tag === filter);
+  document.getElementById('galleryGrid').innerHTML = items.map(g => `
+    <div class="gallery-item" onclick="openLightbox('${g.img}')">
+      <img src="${g.img}" alt="${g.caption || g.tag}" loading="lazy" onerror="this.parentElement.style.display='none'">
+      <div class="gallery-item-overlay"><span>📍 ${g.caption || g.tag}</span></div>
+    </div>`).join('');
+}
+
+function filterGallery(tag, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGallery(tag);
+}
+
+function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('open'); }
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+
+// ============ AUTH ============
+function switchTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t, i) => t.classList.toggle('active', (tab === 'login' && i === 0) || (tab === 'register' && i === 1)));
+  document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+  document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+  document.getElementById('loggedInForm').classList.remove('active');
+}
+
+function registerUser() {
+  const first = document.getElementById('regFirst').value.trim();
+  const last = document.getElementById('regLast').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const phone = document.getElementById('regPhone').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const msg = document.getElementById('registerMsg');
+  if (!first || !email || !pass) { showMsg(msg, 'error', 'Please fill in all required fields.'); return; }
+  if (pass.length < 6) { showMsg(msg, 'error', 'Password must be at least 6 characters.'); return; }
+  const users = getUsers();
+  if (users.find(u => u.email === email)) { showMsg(msg, 'error', 'This email is already registered.'); return; }
+  const user = { id: Date.now(), first, last, email, phone, pass, isAdmin: false };
+  users.push(user);
+  saveUsers(users);
+  showMsg(msg, 'success', '✅ Account created! You are now signed in.');
+  loginSession(user);
+}
+
+function loginUser() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  const msg = document.getElementById('loginMsg');
+  // Admin shortcut
+  if (email === 'admin@easytrip.pk' && pass === 'admin2025') { showAdminPanel(); return; }
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.pass === pass);
+  if (!user) { showMsg(msg, 'error', 'Invalid email or password.'); return; }
+  showMsg(msg, 'success', `Welcome back, ${user.first}!`);
+  loginSession(user);
+}
+
+function loginSession(user) {
+  currentUser = user;
+  DB.set('eta_session', user);
+  setTimeout(() => showLoggedIn(user), 600);
+  if (user.isAdmin) showAdminPanel();
+}
+
+function showLoggedIn(user) {
+  document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+  document.querySelectorAll('.auth-tab').forEach(t => t.style.display = 'none');
+  document.getElementById('loggedInForm').classList.add('active');
+  document.getElementById('loggedName').textContent = `${user.first} ${user.last || ''}`;
+}
+
+function logoutUser() {
+  currentUser = null; DB.set('eta_session', null);
+  document.querySelectorAll('.auth-tab').forEach(t => { t.style.display = ''; });
+  switchTab('login');
+  showToast('Signed out successfully.');
+}
+
+// ============ BOOKING ============
+function bookTour(id) {
+  const tours = getTours();
+  const t = tours.find(x => x.id == id);
+  if (!t) return;
+  if (!currentUser) {
+    showToast('Please sign in or create an account to book!');
+    document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    switchTab('login');
+    return;
+  }
+  selectedTourForBooking = t;
+  document.getElementById('bookTourName').value = t.name;
+  document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+  showToast(`Tour selected: ${t.name}`);
+}
+
+function submitBooking() {
+  if (!currentUser || !selectedTourForBooking) { showToast('Please select a tour first!'); return; }
+  const date = document.getElementById('bookDate').value;
+  const persons = document.getElementById('bookPersons').value;
+  const notes = document.getElementById('bookNotes').value;
+  const bookings = getBookings();
+  const booking = { id: Date.now(), userId: currentUser.id, userName: `${currentUser.first} ${currentUser.last || ''}`, userPhone: currentUser.phone, tourName: selectedTourForBooking.name, date, persons, notes, status: 'Pending', createdAt: new Date().toLocaleDateString() };
+  bookings.push(booking); saveBookings(bookings);
+  const waMsg = encodeURIComponent(`🏔️ *Easy Trip Adventure Booking*\n\n👤 Name: ${booking.userName}\n📞 Phone: ${booking.userPhone || 'N/A'}\n🗺️ Tour: ${booking.tourName}\n📅 Date: ${date || 'Flexible'}\n👥 Persons: ${persons || 1}\n📝 Notes: ${notes || 'None'}\n\nPrice/person: PKR ${Number(selectedTourForBooking.price).toLocaleString()}`);
+  window.open(`https://wa.me/923104067836?text=${waMsg}`, '_blank');
+  showToast('Booking sent via WhatsApp! 🎉');
+  renderAdminBookings();
+}
+
+// ============ ADMIN ============
+function showAdminPanel() {
+  document.getElementById('admin').classList.add('visible');
+  document.getElementById('adminNavLink').style.display = 'block';
+  document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+  renderAdminTours();
+  renderAdminBookings();
+  showToast('Admin panel unlocked! 🔓');
+}
+
+function adminLogout() { document.getElementById('admin').classList.remove('visible'); document.getElementById('adminNavLink').style.display = 'none'; logoutUser(); }
+
+function addTour() {
+  const name = document.getElementById('aTourName').value.trim();
+  const days = document.getElementById('aTourDays').value.trim();
+  const price = document.getElementById('aTourPrice').value.trim();
+  const type = document.getElementById('aTourType').value;
+  const desc = document.getElementById('aTourDesc').value.trim();
+  const departures = document.getElementById('aTourDepartures').value.trim();
+  const highlights = document.getElementById('aTourHighlights').value.trim();
+  const tag = document.getElementById('aTourTag').value;
+  const img = document.getElementById('aTourImg').value.trim();
+  const msg = document.getElementById('adminTourMsg');
+  if (!name || !days || !price) { showMsg(msg, 'error', 'Tour name, duration, and price are required.'); return; }
+  const tours = getTours();
+  tours.push({ id: Date.now(), name, days, price: Number(price), type, desc, departures: departures ? departures.split(',').map(s => s.trim()) : [], highlights: highlights ? highlights.split(',').map(s => s.trim()) : [], tag, img });
+  saveTours(tours); renderTours(); renderAdminTours();
+  showMsg(msg, 'success', '✅ Tour added successfully!');
+  ['aTourName','aTourDays','aTourPrice','aTourDesc','aTourDepartures','aTourHighlights','aTourImg'].forEach(id => document.getElementById(id).value = '');
+}
+
+function deleteTour(id) {
+  if (!confirm('Delete this tour?')) return;
+  saveTours(getTours().filter(t => t.id != id));
+  renderTours(); renderAdminTours();
+  showToast('Tour deleted.');
+}
+
+function renderAdminTours() {
+  const tours = getTours();
+  const list = document.getElementById('adminTourList');
+  list.innerHTML = tours.length ? tours.map(t => `
+    <div class="admin-tour-item">
+      <div class="admin-tour-item-info"><strong>${t.name}</strong><span>${t.days} · PKR ${Number(t.price).toLocaleString()} · ${t.type}</span></div>
+      <button class="btn-delete" onclick="deleteTour(${t.id})">Delete</button>
+    </div>`).join('') : '<p style="color:#666;font-size:0.9rem">No tours yet.</p>';
+}
+
+function addGalleryImage() {
+  const img = document.getElementById('aGalImg').value.trim();
+  const tag = document.getElementById('aGalTag').value;
+  const caption = document.getElementById('aGalCaption').value.trim();
+  const msg = document.getElementById('adminGalMsg');
+  if (!img) { showMsg(msg, 'error', 'Image URL is required.'); return; }
+  const gallery = getGallery();
+  gallery.push({ id: Date.now(), img, tag, caption });
+  saveGallery(gallery); renderGallery();
+  showMsg(msg, 'success', '✅ Image added to gallery!');
+  ['aGalImg','aGalCaption'].forEach(id => document.getElementById(id).value = '');
+}
+
+function renderAdminBookings() {
+  const bookings = getBookings();
+  const list = document.getElementById('adminBookingList');
+  list.innerHTML = bookings.length ? bookings.map(b => `
+    <div class="admin-tour-item">
+      <div class="admin-tour-item-info">
+        <strong>${b.tourName}</strong>
+        <span>👤 ${b.userName} · 📅 ${b.date || 'Flexible'} · 👥 ${b.persons || 1} persons · ${b.createdAt}</span>
+      </div>
+      <span style="color:var(--gold);font-size:0.8rem;font-weight:600">${b.status}</span>
+    </div>`).join('') : '<p style="color:#666;font-size:0.9rem">No bookings yet.</p>';
+}
+
+// ============ UTILS ============
+function showMsg(el, type, text) { el.className = `form-msg ${type}`; el.textContent = text; setTimeout(() => { el.style.display = 'none'; }, 4000); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500); }
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', () => {
+  renderTours();
+  renderGallery();
+  if (currentUser) {
+    showLoggedIn(currentUser);
+    if (currentUser.isAdmin) showAdminPanel();
+  }
+  // Admin hint
+  if (!DB.get('eta_users')?.length) {
+    const adminUser = { id: 1, first: 'Admin', last: '', email: 'admin@easytrip.pk', pass: 'admin2025', isAdmin: true };
+    saveUsers([adminUser]);
+  }
+});
+</script>
+</body>
+</html>
